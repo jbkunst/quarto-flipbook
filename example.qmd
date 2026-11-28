@@ -1,0 +1,43 @@
+---
+title: "Code, step by step"
+subtitle: "The flipbook teaching approach and the original [flipbookr](https://github.com/EvaMaeRey/flipbookr) package for xaringan were created by [Gina Reynolds](https://evamaerey.github.io/flipbooks/about)."
+format:
+  revealjs:
+    css: theme/silver.css
+    transition: none
+    center: false
+revealjs-plugins: [flipbook]
+execute:
+  echo: false
+  warning: false
+  message: false
+---
+
+```{r}
+#| include: false
+source("_extensions/flipbook/flipbook.R")
+```
+
+## Resize code for longer scripts
+
+```{r}
+flipbook("R/airline-passengers.R", code_size = 16)
+```
+
+## Inspect the output of each pipe stage
+
+```{r}
+flipbook("R/species.R", codewindow = FALSE, ratio = c(45, 55))
+```
+
+## Reveal ggplot2 mappings and layers
+
+```{r}
+flipbook("R/layers.R", output_title = "Plot")
+```
+
+## Keep HTML widgets interactive
+
+```{r}
+flipbook("R/scatter.R", output_title = "Chart")
+```

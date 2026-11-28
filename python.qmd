@@ -1,0 +1,34 @@
+---
+title: "Step through Python"
+subtitle: "Based on the flipbook teaching approach created by [Gina Reynolds](https://evamaerey.github.io/flipbooks/about), author of [flipbookr](https://github.com/EvaMaeRey/flipbookr) for xaringan."
+format:
+  revealjs:
+    css: theme/silver.css
+    transition: none
+    center: false
+jupyter: python3
+revealjs-plugins: [flipbook]
+execute:
+  echo: false
+---
+
+```{python}
+#| include: false
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path("_extensions/flipbook").resolve()))
+from flipbook import flipbook
+```
+
+## Python support: set the panel widths to 70/30
+
+```{python}
+flipbook("python/orders.py", ratio=(70, 30))
+```
+
+## Group Python statements into one step
+
+```{python}
+flipbook("python/trend.py", codewindow=False, output_title="Output",
+         steps=[[1, 2, 3, 4, 5], [6, 7], [8, 9]])
+```
