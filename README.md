@@ -1,0 +1,51 @@
+# Quarto Flipbook
+
+**Gina Reynolds (@EvaMaeRey) created the flipbook teaching approach and the original [flipbookr](https://github.com/EvaMaeRey/flipbookr) package for xaringan.** Her [introduction to flipbooks](https://evamaerey.github.io/flipbooks/about) explains how keeping successive states aligned helps readers follow a pipeline. This independent draft applies her teaching design to a single Quarto Reveal.js slide.
+
+[Kieran Healy’s Quarto adaptation](https://github.com/kjhealy/flipbookr/tree/quarto) and Joshua Kunst’s [course helper](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/ef9e8c2/2026/R/flipbook.R) provided the starting point. The two code windows use [Emil Hvitfeldt’s Codewindow](https://github.com/EmilHvitfeldt/quarto-revealjs-codewindow), including the [version used in the workshop](https://github.com/jbkunst/shiny-chat-patterns/tree/0a7a588f6694d2ac424b8cfc338aa8d380308771/slides/_extensions/emilhvitfeldt/codewindow).
+
+## Run the examples
+
+From the unpacked directory, with Quarto installed:
+
+```sh
+quarto preview example.qmd
+quarto preview python.qmd
+```
+
+The R deck uses knitr, rmarkdown, htmltools, jsonlite, base64enc, htmlwidgets, forecast, dplyr, ggplot2 and highcharter. The Python deck uses a python3 Jupyter kernel with IPython, pandas and matplotlib. Each deck runs independently.
+
+## Use in your slides
+
+Copy `_extensions/flipbook` to your project. Add `revealjs-plugins: [flipbook]` to the document YAML and load the helper once as shown in the example deck. With R:
+
+```r
+flipbook("R/airline-passengers.R")
+flipbook("R/layers.R", output_title = "Plot")
+flipbook("R/species.R", codewindow = FALSE)
+flipbook("R/scatter.R", code_title = "Scatter", ratio = c(40, 60))
+```
+
+Python uses the same options (`codewindow=False`, `ratio=(40, 60)`). The default tab titles are the filename and **Console**. Set `--flipbook-height` in CSS to change the reserved height of both panels (default 420 slide pixels).
+
+An arrow reveals the next top-level expression, native R pipe stage, ggplot layer, or method in a chained Python expression. Multiline arguments appear together. An assigned R pipeline reveals its stages and binds the completed result. Python assignments are atomic. To combine adjacent stages, pass a partition of all one-based indices in order: `steps = list(1:2, 3, 4)` in R, or `steps=[[1, 2], [3], [4]]` in Python. Silent statements retain the last output. Navigate to the text after the Highcharter scatter plot, then go back and hover a point.
+
+The helpers execute trusted scripts during rendering. Python supports stdout, values, HTML table representations and Matplotlib figures. The R helper passes htmlwidget dependencies to knitr and keeps each displayed widget mounted when you navigate.
+
+## Example sources
+
+The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facets and colour from [The ggplot flipbook](https://evamaerey.github.io/ggplot_flipbook/ggplot_flipbook_xaringan.html) to the mpg data. The dplyr example uses the Star Wars data and the verb patterns in [Introduction to dplyr](https://dplyr.tidyverse.org/articles/dplyr.html). The Python order data are illustrative.
+
+## Parameters
+
+| Parameter | Default | Purpose |
+|---|---|---|
+| `path` | Required | Local R or Python script |
+| `code_title` | Filename | Label above the code |
+| `output_title` | Console | Label above the output |
+| `codewindow` | True | Apply the Codewindow frame |
+| `ratio` | 50/50 | Relative code and output widths |
+| `steps` | Automatic | Contiguous groups of one-based stage indices |
+| `code_size` | Inherited (18 px in the demo) | Code text size in pixels, independent of the output |
+
+Use `flipbook("R/airline-passengers.R", code_size = 16)` to fit longer lines on one slide.
