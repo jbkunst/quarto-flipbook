@@ -22,3 +22,7 @@
 .reveal .flipbook .fb-output > .html-widget { width: 100% !important; height: 100% !important; }
 
 .reveal .flipbook .fb-panel:first-child pre { font-size: var(--flipbook-code-size, inherit); }
+
+.reveal .fb-source-steps { display: none; }
+.reveal .flipbook .fb-body > pre.numberSource { font-size: var(--flipbook-code-size, inherit); }
+.reveal .flipbook .fb-output img { object-position: top left; }

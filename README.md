@@ -17,7 +17,7 @@ The R deck uses knitr, rmarkdown, htmltools, jsonlite, base64enc, htmlwidgets, f
 
 ## Use in your slides
 
-Copy `_extensions/flipbook` to your project. Add `revealjs-plugins: [flipbook]` to the document YAML and load the helper once as shown in the example deck. With R:
+Install the extension from your project directory with `quarto add jbkunst/quarto-flipbook`, or copy `_extensions/flipbook` into the project. Add `revealjs-plugins: [flipbook]` to the document YAML and load the helper once as shown in the example deck. With R:
 
 ```r
 flipbook("R/airline-passengers.R")
@@ -31,6 +31,8 @@ Python uses the same options (`codewindow=False`, `ratio=(40, 60)`). The default
 An arrow reveals the next top-level expression, native R pipe stage, ggplot layer, or method in a chained Python expression. Multiline arguments appear together. An assigned R pipeline reveals its stages and binds the completed result. Python assignments are atomic. To combine adjacent stages, pass a partition of all one-based indices in order: `steps = list(1:2, 3, 4)` in R, or `steps=[[1, 2], [3], [4]]` in Python. Silent statements retain the last output. Navigate to the text after the Highcharter scatter plot, then go back and hover a point.
 
 The helpers execute trusted scripts during rendering. Python supports stdout, values, HTML table representations and Matplotlib figures. The R helper passes htmlwidget dependencies to knitr and keeps each displayed widget mounted when you navigate.
+
+The [Shiny course](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/slides-01.html#/miremos-el-c%C3%B3digo) uses numbered R code, a 50/50 split and 7 × 3.8 inch figures.
 
 ## Example sources
 
@@ -47,5 +49,7 @@ The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facet
 | `ratio` | 50/50 | Relative code and output widths |
 | `steps` | Automatic | Contiguous groups of one-based stage indices |
 | `code_size` | Inherited (18 px in the demo) | Code text size in pixels, independent of the output |
+
+For numbered R source with native Quarto syntax highlighting and wide figures, use `flipbook("R/airline-passengers.R", number_lines = TRUE, fig_size = c(7, 3.8))`. Figure dimensions are in inches.
 
 Use `flipbook("R/airline-passengers.R", code_size = 16)` to fit longer lines on one slide.

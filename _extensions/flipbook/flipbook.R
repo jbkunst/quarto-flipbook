@@ -1,6 +1,9 @@
 # Prepare a Reveal.js flipbook from a trusted local R script.
 flipbook <- function(path, code_title = basename(path), output_title = "Console",
-                     codewindow = TRUE, ratio = c(50, 50), steps = NULL, code_size = NULL) {
+                     codewindow = TRUE, ratio = c(50, 50), steps = NULL, code_size = NULL,
+                     number_lines = FALSE, fig_size = c(8, 16 / 3)) {
+  if (!is.numeric(fig_size) || length(fig_size) != 2L || any(!is.finite(fig_size) | fig_size <= 0))
+    stop("fig_size must contain a positive width and height in inches.")
   if (!file.exists(path) && requireNamespace("knitr", quietly = TRUE)) {
     path <- file.path(dirname(knitr::current_input(dir = TRUE)), path)
   }
@@ -43,7 +46,7 @@ flipbook <- function(path, code_title = basename(path), output_title = "Console"
   evaluate_stage <- function(text) {
     image <- tempfile(fileext = ".png")
     on.exit(unlink(image), add = TRUE)
-    grDevices::png(image, width = 960, height = 640, res = 120)
+    grDevices::png(image, width = fig_size[1], height = fig_size[2], units = "in", res = 120)
     device <- grDevices::dev.cur()
     on.exit(if (device %in% grDevices::dev.list()) grDevices::dev.off(device), add = TRUE)
     printed <- capture.output({
@@ -116,5 +119,14 @@ flipbook <- function(path, code_title = basename(path), output_title = "Console"
   payload <- jsonlite::toJSON(book, auto_unbox = TRUE, null = "null")
   style <- if (!is.null(code_size)) sprintf("--flipbook-code-size:%gpx", code_size)
   container <- htmltools::tags$div(class = "flipbook", style = style, `data-book` = as.character(payload))
-  knitr::asis_output(as.character(container), meta = htmltools::resolveDependencies(dependencies))
+  markup <- as.character(container)
+  if (isTRUE(number_lines)) {
+    # Let the document's Pandoc theme highlight each cumulative source block.
+    pieces <- vapply(events, "[[", character(1), "code")
+    prefixes <- Reduce(paste0, pieces, accumulate = TRUE)
+    fence <- paste(rep("`", max(3L, max(attr(gregexpr("`+", source)[[1]], "match.length")) + 1L)), collapse = "")
+    blocks <- paste0(fence, '{.r .numberLines code-copy="false"}\n', prefixes, "\n", fence)
+    markup <- paste(markup, "::: {.fb-source-steps}", paste(blocks, collapse = "\n\n"), ":::", sep = "\n\n")
+  }
+  knitr::asis_output(markup, meta = htmltools::resolveDependencies(dependencies))
 }

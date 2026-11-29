@@ -28,10 +28,29 @@ window.RevealFlipbook = () => ({
       }
       const left = pane(book.code_title, book.language);
       const right = pane(book.output_title, "console");
-      const code = element("code", "", element("pre", "", left));
+      const source = root.nextElementSibling;
+      const numbered = source?.classList.contains("fb-source-steps")
+        ? Array.from(source.querySelectorAll("pre.sourceCode")) : [];
+      if (numbered.length) source.remove();
+      const code = numbered.length ? null : element("code", "", element("pre", "", left));
       const fragments = [];
       const chunks = book.steps.map((step, i) => {
         if (i) fragments.push(element("span", "fragment fb-trigger", root));
+        if (numbered.length) {
+          const pre = numbered[i];
+          left.append(pre);
+          const lines = pre.querySelectorAll("code > span");
+          const previousLines = i ? numbered[i - 1].querySelectorAll("code > span").length : 0;
+          const oldLines = step.code.startsWith("\n") ? previousLines : Math.max(0, previousLines - 1);
+          for (const line of Array.from(lines).slice(0, oldLines)) {
+            const content = document.createElement("span");
+            content.className = "fb-old";
+            const nodes = Array.from(line.childNodes).filter(node => node.nodeName !== "A");
+            content.append(...nodes);
+            line.append(content);
+          }
+          return pre;
+        }
         const span = element("span", "", code);
         span.textContent = step.code;
         return span;
@@ -42,8 +61,8 @@ window.RevealFlipbook = () => ({
       function show() {
         const i = fragments.filter(f => f.classList.contains("visible")).length;
         chunks.forEach((node, j) => {
-          node.hidden = j > i;
-          node.classList.toggle("fb-old", j < i);
+          node.hidden = numbered.length ? j !== i : j > i;
+          if (!numbered.length) node.classList.toggle("fb-old", j < i);
         });
         const key = book.steps[i].output;
         if (key !== previous) {
@@ -62,9 +81,10 @@ window.RevealFlipbook = () => ({
         const active = outputs.get(key);
         requestAnimationFrame(() => {
           if (!root.closest("section.present")) return;
-          if (chunks[i].offsetTop + chunks[i].offsetHeight > left.scrollTop + left.clientHeight ||
-              chunks[i].offsetTop < left.scrollTop) {
-            left.scrollTop = Math.max(0, chunks[i].offsetTop + chunks[i].offsetHeight - left.clientHeight);
+          const focus = numbered.length ? chunks[i].querySelector("code > span:last-child") : chunks[i];
+          if (focus.offsetTop + focus.offsetHeight > left.scrollTop + left.clientHeight ||
+              focus.offsetTop < left.scrollTop) {
+            left.scrollTop = Math.max(0, focus.offsetTop + focus.offsetHeight - left.clientHeight);
           }
           if (active?.querySelector(".html-widget")) {
             window.HTMLWidgets?.staticRender();
