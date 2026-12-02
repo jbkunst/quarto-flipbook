@@ -74,6 +74,48 @@ print(flipbook("python/trend.py", codewindow=False, output_title="Plot",
 flipbook("R/airline-passengers.R", code_size = 16)
 ```
 
+## Parámetros de los paneles
+
+| Parámetro | Qué controla |
+|---|---|
+| `path` o `chunk` | Archivo de R/Python o chunk de R con nombre. |
+| `ratio` | Anchos relativos de código y salida, por ejemplo 60/40. |
+| `codewindow`, `code_title`, `output_title` | Marco y títulos de los paneles. |
+| `code_size`, `number_lines` | Tamaño en píxeles y números de línea. |
+| `steps`, `fig_size` | Agrupación de pasos y tamaño de figura en pulgadas. |
+
+## Parámetros · qué escribir en el QMD {#parametros}
+
+Con Flipbook cargado, define un chunk de R con nombre y pásalo a `flipbook()`.
+
+:::: {.qmd-example}
+````markdown
+```{{r ventas, eval=FALSE, include=FALSE}}
+ventas <- c(12, 18, 30)
+sum(ventas)
+```
+
+```{{r}}
+flipbook(chunk = "ventas", ratio = c(60, 40), number_lines = FALSE)
+```
+````
+::::
+
+Usa `number_lines = TRUE` en R o `number_lines=True` en Python para mostrar los números.
+
+## Resultado · código y consola
+
+```{r ventas, eval=FALSE, include=FALSE}
+ventas <- c(12, 18, 30)
+sum(ventas)
+```
+
+```{r}
+flipbook(chunk = "ventas", ratio = c(60, 40), number_lines = FALSE)
+```
+
+Avanza hasta la segunda línea para ver el total en la consola.
+
 ## Credits
 
 The flipbook teaching approach and the original [flipbookr](https://github.com/EvaMaeRey/flipbookr) package were created by [Gina Reynolds](https://evamaerey.github.io/flipbooks/about).

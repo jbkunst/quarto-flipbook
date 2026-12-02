@@ -1,16 +1,23 @@
 # Prepare a Reveal.js flipbook from a trusted local R script.
-flipbook <- function(path, code_title = basename(path), output_title = "Console",
+flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else basename(path), output_title = "Console",
                      codewindow = TRUE, ratio = c(50, 50), steps = NULL, code_size = NULL,
-                     number_lines = FALSE, fig_size = c(8, 16 / 3)) {
+                     number_lines = FALSE, fig_size = c(8, 16 / 3), chunk = NULL) {
   if (!is.numeric(fig_size) || length(fig_size) != 2L || any(!is.finite(fig_size) | fig_size <= 0))
     stop("fig_size must contain a positive width and height in inches.")
-  if (!file.exists(path) && requireNamespace("knitr", quietly = TRUE)) {
+  if (is.null(path) == is.null(chunk)) stop("Supply either path or chunk.")
+  if (!is.null(path) && !file.exists(path) && requireNamespace("knitr", quietly = TRUE)) {
     path <- file.path(dirname(knitr::current_input(dir = TRUE)), path)
   }
   if (!is.null(code_size) && !(is.numeric(code_size) && length(code_size) == 1L &&
                                is.finite(code_size) && code_size > 0))
     stop("code_size must be a positive, finite size in pixels.")
-  lines <- readLines(path, warn = FALSE, encoding = "UTF-8")
+  lines <- if (is.null(chunk)) readLines(path, warn = FALSE, encoding = "UTF-8") else {
+    code <- knitr::knit_code$get(chunk)
+    if (is.null(code)) stop("Unknown knitr chunk: ", chunk)
+    engine <- attr(code, "chunk_opts")$engine
+    if (!is.null(engine) && tolower(engine) != "r") stop("Expected an R chunk: ", chunk)
+    as.character(code)
+  }
   source <- paste(lines, collapse = "\n")
   exprs <- parse(text = lines, keep.source = TRUE)
   tree <- utils::getParseData(exprs)

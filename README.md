@@ -58,3 +58,5 @@ The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facet
 For numbered R source with native Quarto syntax highlighting and wide figures, use `flipbook("R/airline-passengers.R", number_lines = TRUE, fig_size = c(7, 3.8))`. In Python use `flipbook("python/trend.py", number_lines=True, fig_size=(7, 3.8))`.
 
 Use `flipbook("R/airline-passengers.R", code_size = 16)` to fit longer lines on one slide.
+
+With knitr, `flipbook(chunk = "ventas")` reads an R chunk defined in the same QMD. Use `eval=FALSE, include=FALSE` on the named chunk so Flipbook executes its code once and displays it in the panels. The Parameters slides show the source and live result.
