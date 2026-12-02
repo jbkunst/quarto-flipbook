@@ -95,10 +95,6 @@ window.RevealFlipbook = () => ({
           }
         });
       }
-      const size = document.createElement("small");
-      size.className = "fb-size";
-      size.textContent = "Code · " + getComputedStyle(left.querySelector("code")).fontSize;
-      root.after(size);
       books.push({root, show});
     }
     if (!deck.hasPlugin("RevealCodewindow")) window.FlipbookCodewindow().init(deck);

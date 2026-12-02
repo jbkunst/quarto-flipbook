@@ -38,8 +38,4 @@
 }
 .reveal .flipbook .header .file { height: auto; align-self: stretch; }
 .reveal .flipbook .fb-panel:first-child pre { border: 0; }
-
-.reveal .slides .fb-size {
-  display: block; margin: 4px 0 0; text-align: right;
-  font: 400 12px/1.4 var(--r-main-font, sans-serif); color: #626a70;
-}
+.reveal .flipbook .fb-panel.codewindow :is(div.sourceCode, pre.sourceCode) { border: 0; border-radius: 0; box-shadow: none; }
