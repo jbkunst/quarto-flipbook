@@ -74,47 +74,48 @@ print(flipbook("python/trend.py", codewindow=False, output_title="Plot",
 flipbook("R/airline-passengers.R", code_size = 16)
 ```
 
-## Parámetros de los paneles
+## Panel options {#parámetros-de-los-paneles .parameter-table}
 
-| Parámetro | Qué controla |
+| Option | What it controls |
 |---|---|
-| `path` o `chunk` | Archivo de R/Python o chunk de R con nombre. |
-| `ratio` | Anchos relativos de código y salida, por ejemplo 60/40. |
-| `codewindow`, `code_title`, `output_title` | Marco y títulos de los paneles. |
-| `code_size`, `number_lines` | Tamaño en píxeles y números de línea. |
-| `steps`, `fig_size` | Agrupación de pasos y tamaño de figura en pulgadas. |
+| `path` or `chunk` | Read an R or Python script, or reuse a named R chunk. |
+| `ratio` | Set the relative widths of the code and output panels. |
+| `codewindow` | Show a window frame around each panel. |
+| `code_title`, `output_title` | Label the code and output tabs. |
+| `code_size`, `number_lines` | Set the code size in pixels and show or hide line numbers. |
+| `steps`, `fig_size` | Group steps and set the figure dimensions in inches. |
 
-## Parámetros · qué escribir en el QMD {#parametros}
+## Use a named R chunk {#parametros}
 
-Con Flipbook cargado, define un chunk de R con nombre y pásalo a `flipbook()`.
+Define the chunk once and pass its name to `flipbook()`.
 
 :::: {.qmd-example}
 ````markdown
-```{{r ventas, eval=FALSE, include=FALSE}}
-ventas <- c(12, 18, 30)
-sum(ventas)
+```{{r sales, eval=FALSE, include=FALSE}}
+sales <- c(12, 18, 30)
+sum(sales)
 ```
 
 ```{{r}}
-flipbook(chunk = "ventas", ratio = c(60, 40), number_lines = FALSE)
+flipbook(chunk = "sales", ratio = c(60, 40), number_lines = FALSE)
 ```
 ````
 ::::
 
-Usa `number_lines = TRUE` en R o `number_lines=True` en Python para mostrar los números.
+Show line numbers with `number_lines = TRUE` in R or `number_lines=True` in Python.
 
-## Resultado · código y consola
+## Code and console output {#resultado-código-y-consola}
 
-```{r ventas, eval=FALSE, include=FALSE}
-ventas <- c(12, 18, 30)
-sum(ventas)
+```{r sales, eval=FALSE, include=FALSE}
+sales <- c(12, 18, 30)
+sum(sales)
 ```
 
 ```{r}
-flipbook(chunk = "ventas", ratio = c(60, 40), number_lines = FALSE)
+flipbook(chunk = "sales", ratio = c(60, 40), number_lines = FALSE)
 ```
 
-Avanza hasta la segunda línea para ver el total en la consola.
+Advance to the second line to see the total in the console.
 
 ## Credits
 
