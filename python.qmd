@@ -23,12 +23,12 @@ from flipbook import flipbook
 ## Python support: set the panel widths to 70/30
 
 ```{python}
-flipbook("python/orders.py", ratio=(70, 30))
+flipbook("python/orders.py", ratio=(70, 30), code_size=16, number_lines=True)
 ```
 
 ## Group Python statements into one step
 
 ```{python}
-flipbook("python/trend.py", codewindow=False, output_title="Output",
+flipbook("python/trend.py", codewindow=False, output_title="Output", fig_size=(7, 3.8),
          steps=[[1, 2, 3, 4, 5], [6, 7], [8, 9]])
 ```

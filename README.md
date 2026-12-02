@@ -49,7 +49,9 @@ The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facet
 | `ratio` | 50/50 | Relative code and output widths |
 | `steps` | Automatic | Contiguous groups of one-based stage indices |
 | `code_size` | Inherited (18 px in the demo) | Code text size in pixels, independent of the output |
+| `number_lines` | False | Show line numbers with Quarto syntax highlighting |
+| `fig_size` | R: 8 × 5⅓ in, Python: Matplotlib settings | Default figure width and height in inches |
 
-For numbered R source with native Quarto syntax highlighting and wide figures, use `flipbook("R/airline-passengers.R", number_lines = TRUE, fig_size = c(7, 3.8))`. Figure dimensions are in inches.
+For numbered R source with native Quarto syntax highlighting and wide figures, use `flipbook("R/airline-passengers.R", number_lines = TRUE, fig_size = c(7, 3.8))`. In Python use `flipbook("python/trend.py", number_lines=True, fig_size=(7, 3.8))`.
 
 Use `flipbook("R/airline-passengers.R", code_size = 16)` to fit longer lines on one slide.

@@ -7,10 +7,11 @@ import html
 import io
 import json
 import math
+import re
 import sys
 from pathlib import Path
 
-from IPython.display import HTML
+from IPython.display import HTML, Markdown
 
 
 def _chain(node):
@@ -40,7 +41,7 @@ def _output(value, printed):
     return f"<pre>{html.escape(text)}</pre>" if text else None
 
 
-def _render(path, code_title, output_title, codewindow, ratio, steps, code_size):
+def _render(path, code_title, output_title, codewindow, ratio, steps, code_size, number_lines):
     if code_size is not None and (isinstance(code_size, bool) or not isinstance(code_size, (int, float))
                                   or not math.isfinite(code_size) or code_size <= 0):
         raise ValueError("code_size must be a positive, finite size in pixels.")
@@ -95,15 +96,39 @@ def _render(path, code_title, output_title, codewindow, ratio, steps, code_size)
         raise ValueError("ratio must contain two positive finite numbers.")
     book = dict(language="python", code_title=code_title or path.name, output_title=output_title,
                 codewindow=codewindow, ratio=ratio, steps=events, outputs=outputs)
-    return HTML('<div class="flipbook"' + style + ' data-book="' + html.escape(json.dumps(book), quote=True) + '"></div>')
+    payload = html.escape(json.dumps(book), quote=True)
+    markup = f'<div class="flipbook"{style} data-book="{payload}"></div>'
+
+    if not number_lines:
+        return HTML(markup)
+
+    # Send cumulative blocks through Pandoc, as the R helper does.
+    fence = "`" * max(3, 1 + max((len(run) for run in re.findall(r"`+", source)), default=0))
+    blocks = []
+    prefix = ""
+    for event in events:
+        prefix += event["code"]
+        blocks.append(f'{fence}{{.python .numberLines code-copy="false"}}\n{prefix}\n{fence}')
+    return Markdown("\n\n".join([markup, "::: {.fb-source-steps}", *blocks, ":::"]))
+
 
 def flipbook(path, *, code_title=None, output_title="Console", codewindow=True,
-             ratio=(50, 50), steps=None, code_size=None):
+             ratio=(50, 50), steps=None, code_size=None, number_lines=False, fig_size=None):
+    figure_settings = contextlib.nullcontext()
+    if fig_size is not None:
+        if not isinstance(fig_size, (list, tuple)) or len(fig_size) != 2 or not all(
+            isinstance(n, (int, float)) and not isinstance(n, bool) and math.isfinite(n) and n > 0
+            for n in fig_size
+        ):
+            raise ValueError("fig_size must contain a positive width and height in inches.")
+        import matplotlib
+        figure_settings = matplotlib.rc_context({"figure.figsize": fig_size})
     # Jupyter's inline backend otherwise displays the last figure a second time.
     plt = sys.modules.get("matplotlib.pyplot")
     existing = set(plt.get_fignums()) if plt else set()
     try:
-        return _render(path, code_title, output_title, codewindow, ratio, steps, code_size)
+        with figure_settings:
+            return _render(path, code_title, output_title, codewindow, ratio, steps, code_size, number_lines)
     finally:
         plt = sys.modules.get("matplotlib.pyplot")
         if plt:
