@@ -1,6 +1,9 @@
 ---
 title: "Flipbook"
-subtitle: "R and Python, step by step"
+subtitle: "Teach an R or Python pipeline by showing the output of each step."
+author:
+  - name: Joshua Kunst
+    affiliation: "[github.com/jbkunst/quarto-flipbook](https://github.com/jbkunst/quarto-flipbook)"
 engine: knitr
 format:
   revealjs:
