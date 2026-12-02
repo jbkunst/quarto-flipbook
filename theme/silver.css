@@ -7,50 +7,30 @@
   --r-main-font-size: 22px;
   --r-main-color: #303030;
   --r-heading-color: #262626;
-  --r-background-color: #f6f6f6;
+  --r-background-color: #f7f8fa;
   --r-link-color: #404040;
   --r-link-color-hover: #171717;
   --r-selection-background-color: #ddd;
   --r-heading-font-weight: 300;
 }
-.reveal-viewport { background: #f6f6f6; }
+.reveal-viewport { background: #f7f8fa; }
 .reveal { font: 300 22px/1.55 var(--r-main-font); color: #303030; }
 .reveal .slides section { text-align: left; }
 .reveal .slides #title-slide { text-align: left; }
-.reveal .slides #title-slide h1.title { font: 300 39px/1.18 var(--r-main-font); letter-spacing: -.045em; margin: 0 0 20px; }
-.reveal .slides #title-slide .subtitle { max-width: 48em; font: 300 19px/1.65 var(--r-main-font); color: #535353; }
-.reveal .slides section h2 { font: 300 29px/1.25 var(--r-main-font); letter-spacing: -.04em; margin: 0 0 28px; padding: 0 0 15px; border-bottom: 1px solid #ccc; }
+.reveal .slides #title-slide h1.title { font: 300 78px/1.18 var(--r-main-font); letter-spacing: -.045em; margin: 0 0 20px; }
+.reveal .slides #title-slide .subtitle { max-width: 48em; font: 300 38px/1.3 var(--r-main-font); color: #535353; }
+.reveal .slides section h2 { font: 300 29px/1.25 var(--r-main-font); letter-spacing: -.04em; margin: 0 0 28px; padding: 0 0 15px;  }
 .reveal .controls, .reveal .progress, .reveal .slide-menu-button a { color: #555; }
 .reveal .slide-menu-button svg { filter: grayscale(1); }
-.reveal .cb-viewer, .reveal .flipbook { --codewindow-bg: #fff; --codewindow-header-bg: #ededed; }
 .reveal .flipbook .fb-panel { font: 300 17px/1.55 var(--r-main-font); }
 .reveal .cb-viewer pre, .reveal .flipbook .fb-panel:first-child pre { font: 400 17px/1.55 var(--r-code-font); }
 .reveal .cb-viewer pre code, .reveal .flipbook .fb-panel:first-child pre code { font-family: var(--r-code-font); }
 .reveal .cb-viewer pre code span, .reveal .flipbook .fb-panel:first-child code span { color: #333; font-weight: 400; }
 .reveal .cb-viewer pre code span.co, .reveal .flipbook .fb-panel:first-child code span.co { color: #626262; }
-.reveal .cb-viewer { --cb-marker-color: #d4d4d4; }
+.reveal .cb-viewer { --cb-marker-color: #fff2b8; }
 .reveal .cb-viewer[data-marker="sketch"] { --cb-marker-color: #686868; }
 .reveal .cb-viewer .header, .reveal .cb-viewer .cb-title, .reveal .flipbook .header, .reveal .flipbook .fb-title { font: 300 15px/1.5 var(--r-main-font); color: #474747; }
-.reveal .cb-viewer .cb-window, .reveal .flipbook .codewindow { border: 1px solid #ccc; border-radius: 5px; box-shadow: none; }
-.reveal .cb-viewer .header, .reveal .flipbook .header { border-bottom: 1px solid #ddd; }
-.reveal .cb-viewer .header svg, .reveal .flipbook .header svg { filter: grayscale(1); }
 .reveal .cb-viewer .cb-note { font: 300 17px/1.5 var(--r-main-font); }
 .reveal .cb-window, .reveal .cb-plain { margin-bottom: 16px; }
 
 .reveal .slides .qmd-example pre, .reveal .slides .qmd-example code { font: 400 16px/1.4 var(--r-code-font); }
-
-/* Compact workbench tabs; the output area keeps its figure and widget styles. */
-.reveal .cb-viewer .cb-window, .reveal .flipbook .codewindow {
-  --codewindow-header-bg: #f1f1f1;
-  --codewindow-bg: #fff;
-  --codewindow-radius: 2px;
-  --codewindow-header-pad: 0px;
-  --codewindow-header-height: 29px;
-  --codewindow-tab-padding: 12px;
-  border-radius: 2px;
-}
-.reveal .cb-window .header .file, .reveal .flipbook .header .file {
-  box-sizing: border-box; height: 100%; margin-top: 0;
-  border-radius: 0; border-right: 1px solid #d6d6d6;
-  box-shadow: inset 0 -2px #547893;
-}

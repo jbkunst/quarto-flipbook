@@ -26,3 +26,15 @@
 .reveal .fb-source-steps { display: none; }
 .reveal .flipbook .fb-body > pre.numberSource { font-size: var(--flipbook-code-size, inherit); }
 .reveal .flipbook .fb-output img { object-position: top left; }
+
+.reveal .flipbook .codewindow {
+  --codewindow-header-bg: #e9ecef;
+  --codewindow-header-pad: 12px;
+  --codewindow-tab-padding: 14px;
+  --codewindow-tab-radius: 8px 8px 0 0;
+  --codewindow-radius: 8px;
+  border: 0;
+  box-shadow: none;
+}
+.reveal .flipbook .header .file { height: auto; align-self: stretch; }
+.reveal .flipbook .fb-panel:first-child pre { border: 0; }
