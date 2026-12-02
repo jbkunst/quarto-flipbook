@@ -1,5 +1,7 @@
 # Quarto Flipbook
 
+[Open the R and Python examples](https://jkunst.com/quarto-flipbook/)
+
 **Gina Reynolds (@EvaMaeRey) created the flipbook teaching approach and the original [flipbookr](https://github.com/EvaMaeRey/flipbookr) package for xaringan.** Her [introduction to flipbooks](https://evamaerey.github.io/flipbooks/about) explains how keeping successive states aligned helps readers follow a pipeline. This independent draft applies her teaching design to a single Quarto Reveal.js slide.
 
 [Kieran Healy’s Quarto adaptation](https://github.com/kjhealy/flipbookr/tree/quarto) and Joshua Kunst’s [course helper](https://github.com/jbkunst/shiny-visualizacion-de-datos-con-R/blob/ef9e8c2/2026/R/flipbook.R) provided the starting point. The two code windows use [Emil Hvitfeldt’s Codewindow](https://github.com/EmilHvitfeldt/quarto-revealjs-codewindow), including the [version used in the workshop](https://github.com/jbkunst/shiny-chat-patterns/tree/0a7a588f6694d2ac424b8cfc338aa8d380308771/slides/_extensions/emilhvitfeldt/codewindow).
