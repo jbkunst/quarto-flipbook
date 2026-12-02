@@ -49,10 +49,13 @@ flipbook <- function(path, code_title = basename(path), output_title = "Console"
     grDevices::png(image, width = fig_size[1], height = fig_size[2], units = "in", res = 120)
     device <- grDevices::dev.cur()
     on.exit(if (device %in% grDevices::dev.list()) grDevices::dev.off(device), add = TRUE)
-    printed <- capture.output({
+    printed <- capture.output(withCallingHandlers({
       result <- withVisible(eval(parse(text = text), env))
       if (result$visible && !inherits(result$value, "htmlwidget")) print(result$value)
-    })
+    }, message = function(m) {
+      if (!inherits(m, "packageStartupMessage")) cat(conditionMessage(m))
+      invokeRestart("muffleMessage")
+    }))
     grDevices::dev.off(device)
     env$.flipbook_value <- result$value
     if (result$visible && inherits(result$value, "htmlwidget")) {

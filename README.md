@@ -12,10 +12,11 @@ From the unpacked directory, with Quarto installed:
 
 ```sh
 quarto preview example.qmd
-quarto preview python.qmd
 ```
 
-The R deck uses knitr, rmarkdown, htmltools, jsonlite, base64enc, htmlwidgets, forecast, dplyr, ggplot2 and highcharter. The Python deck uses a python3 Jupyter kernel with IPython, pandas and matplotlib. Each deck runs independently.
+Both languages run in one Reveal.js deck. The examples use knitr, rmarkdown, htmltools, jsonlite, base64enc, htmlwidgets, forecast, dplyr, ggplot2, highcharter and [xplyr](https://github.com/jbkunst/xplyr). Put a Python interpreter with IPython, pandas and matplotlib on your PATH. The Python chunks use knitr’s external Python engine and emit the helper’s markup with `results: asis`.
+
+The examples demonstrate an xplyr console report, framed and plain panels, adjustable column widths, an interactive Highcharter widget, and numbered pandas source. To publish the standalone slide deck, run `quarto render example.qmd --output index.html --embed-resources`.
 
 ## Use in your slides
 
