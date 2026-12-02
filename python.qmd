@@ -3,6 +3,9 @@ title: "Step through Python"
 subtitle: "Based on the flipbook teaching approach created by [Gina Reynolds](https://evamaerey.github.io/flipbooks/about), author of [flipbookr](https://github.com/EvaMaeRey/flipbookr) for xaringan."
 format:
   revealjs:
+    width: 1440
+    height: 810
+    margin: 0.025
     css: theme/silver.css
     transition: none
     center: false

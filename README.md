@@ -60,3 +60,5 @@ For numbered R source with native Quarto syntax highlighting and wide figures, u
 Use `flipbook("R/airline-passengers.R", code_size = 16)` to fit longer lines on one slide.
 
 With knitr, `flipbook(chunk = "sales")` reads an R chunk defined in the same QMD. Use `eval=FALSE, include=FALSE` on the named chunk so Flipbook executes its code once and displays it in the panels. The Parameters slides show the source and live result.
+
+The example deck uses a 1440 × 810 (16:9) canvas. Use `code_size = 16` in R or `code_size=16` in Python for 16 CSS pixels before Reveal scales the slide to the screen. Break long calls across source lines to keep their indentation readable.

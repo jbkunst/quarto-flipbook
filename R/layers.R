@@ -9,4 +9,7 @@ ggplot(mpg) +
     method = "lm", formula = y ~ x,
     se = FALSE, linewidth = 0.8
   ) +
-  labs(x = "Engine size (L)", y = "Highway mpg")
+  labs(
+    x = "Engine size (L)",
+    y = "Highway mpg"
+  )

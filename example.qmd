@@ -4,6 +4,9 @@ subtitle: "R and Python, step by step"
 engine: knitr
 format:
   revealjs:
+    width: 1440
+    height: 810
+    margin: 0.025
     css: theme/silver.css
     transition: none
     center: false
@@ -17,6 +20,7 @@ execute:
 ```{r}
 #| include: false
 source("_extensions/flipbook/flipbook.R")
+options(pillar.width = 60)
 knitr::opts_chunk$set(python.reticulate = FALSE)
 ```
 
@@ -35,13 +39,14 @@ flipbook("R/species.R", codewindow = FALSE, ratio = c(45, 55), code_size = 16)
 ## Build a ggplot2 graphic in layers
 
 ```{r}
-flipbook("R/layers.R", output_title = "Plot", fig_size = c(7, 4))
+flipbook("R/layers.R", output_title = "Plot", fig_size = c(7, 4), code_size = 16)
 ```
 
-## Interact with a highcharter widget
+## Interact with a highcharter widget {.compact-chart}
 
 ```{r}
-flipbook("R/scatter.R", output_title = "Chart", ratio = c(43, 57), code_size = 16)
+flipbook("R/scatter.R", output_title = "Chart", ratio = c(50, 50),
+         code_size = 16, steps = list(1:3, 4, 5, 6, 7))
 ```
 
 ## Follow a pandas chain in a wider code panel {#pandas}
@@ -82,7 +87,7 @@ flipbook("R/airline-passengers.R", code_size = 16)
 | `ratio` | Set the relative widths of the code and output panels. |
 | `codewindow` | Show a window frame around each panel. |
 | `code_title`, `output_title` | Label the code and output tabs. |
-| `code_size`, `number_lines` | Set the code size in pixels and show or hide line numbers. |
+| `code_size`, `number_lines` | Use a number in slide pixels (e.g. `code_size = 16`). Toggle line numbers separately. |
 | `steps`, `fig_size` | Group steps and set the figure dimensions in inches. |
 
 ## Use a named R chunk {#parametros}
