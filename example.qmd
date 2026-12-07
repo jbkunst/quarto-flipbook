@@ -63,7 +63,7 @@ from flipbook import flipbook
 print(flipbook("python/orders.py", ratio=(70, 30), code_size=16, number_lines=True).data)
 ```
 
-## Follow a feature through a Python recipe {#mlfeatures}
+## Reveal a credit recipe one step at a time {#credit-cumulative}
 
 ```{python}
 #| results: asis
@@ -71,14 +71,36 @@ import sys
 sys.path.insert(0, "_extensions/flipbook")
 from flipbook import flipbook
 
-print(flipbook(
-    "python/ames-recipe.py", ratio=(56, 44), code_size=16,
-    output_title="Ames houses",
-    steps=[list(range(1, 7)), list(range(7, 12)), list(range(12, 16))],
-).data)
+print(flipbook("python/credit-recipe.py",
+    code_mode="cumulative", steps=[list(range(1, 7)), [7], [8], [9], [10], [11]],
+    ratio=(52, 48), code_size=15, output_title="Output").data)
 ```
 
-The same four houses at each step. The recipe is fitted on the full Ames data. [Posit example](https://opensource.posit.co/blog/2026-12-03_mlfeatures-recipes/).
+## Follow the same steps with the entire recipe visible {#credit-full}
+
+```{python}
+#| results: asis
+import sys
+sys.path.insert(0, "_extensions/flipbook")
+from flipbook import flipbook
+
+print(flipbook("python/credit-recipe.py",
+    code_mode="full", steps=[list(range(1, 7)), [7], [8], [9], [10], [11]],
+    ratio=(52, 48), code_size=15, output_title="Output").data)
+```
+
+## Follow four penguins through a recipe {#mlfeatures}
+
+```{python}
+#| results: asis
+import sys
+sys.path.insert(0, "_extensions/flipbook")
+from flipbook import flipbook
+
+print(flipbook("python/penguin_recipe.py",
+    steps=[list(range(1, 10)), *[list(range(i, i + 4)) for i in range(10, 30, 4)]], table_max_cols=10,
+    ratio=(52, 48), code_size=15, output_title="Output").data)
+```
 
 ## Group Matplotlib steps without a frame
 
@@ -104,6 +126,8 @@ flipbook("R/airline-passengers.R", code_size = 16)
 | Option | What it controls |
 |---|---|
 | `path` or `chunk` | Read an R or Python script, or reuse a named R chunk. |
+| `code_mode` | Reveal code cumulatively or highlight the active step in the full script. |
+| `table_max_rows`, `table_max_cols` | Limit the HTML preview (6 × 6 by default). |
 | `ratio` | Set the relative widths of the code and output panels. |
 | `codewindow` | Show a window frame around each panel. |
 | `code_title`, `output_title` | Label the code and output tabs. |
@@ -112,7 +136,7 @@ flipbook("R/airline-passengers.R", code_size = 16)
 
 ## Use a named R chunk {#parametros}
 
-Define the chunk once and pass its name to `flipbook()`.
+With knitr, define the R chunk once and pass its name to `flipbook()`.
 
 :::: {.qmd-example}
 ````markdown
@@ -127,7 +151,7 @@ flipbook(chunk = "sales", ratio = c(60, 40), number_lines = FALSE)
 ````
 ::::
 
-Show line numbers with `number_lines = TRUE` in R or `number_lines=True` in Python.
+Python uses a script path. The README shows how to pass a named Python block from knitr to the Python helper.
 
 ## Code and console output {#resultado-código-y-consola}
 

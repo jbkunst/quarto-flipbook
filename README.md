@@ -14,7 +14,7 @@ From the unpacked directory, with Quarto installed:
 quarto preview example.qmd
 ```
 
-Both languages run in one Reveal.js deck. The examples use knitr, rmarkdown, htmltools, jsonlite, base64enc, htmlwidgets, forecast, dplyr, ggplot2, highcharter and [xplyr](https://github.com/jbkunst/xplyr). Put a Python interpreter with IPython, pandas, matplotlib, mlfeatures and polars on your PATH. The Python chunks use knitr’s external Python engine and emit the helper’s markup with `results: asis`.
+Both languages run in one Reveal.js deck. The examples use knitr, rmarkdown, htmltools, jsonlite, base64enc, htmlwidgets, forecast, dplyr, ggplot2, highcharter and [xplyr](https://github.com/jbkunst/xplyr). Put a Python interpreter with IPython, pandas, matplotlib, mlfeatures, polars and palmerpenguins on your PATH. The Python chunks use knitr’s external Python engine and emit the helper’s markup with `results: asis`.
 
 The examples demonstrate an xplyr console report, framed and plain panels, adjustable column widths, an interactive Highcharter widget, and numbered pandas source. To publish the standalone slide deck, run `quarto render example.qmd --output index.html --embed-resources`.
 
@@ -39,26 +39,58 @@ The [Shiny course](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/sl
 
 ## Example sources
 
-The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facets and colour from [The ggplot flipbook](https://evamaerey.github.io/ggplot_flipbook/ggplot_flipbook_xaringan.html) to the mpg data. The dplyr example uses the Star Wars data and the verb patterns in [Introduction to dplyr](https://dplyr.tidyverse.org/articles/dplyr.html). The Python order data are illustrative. The [Ames recipe flipbook](https://jkunst.com/quarto-flipbook/#/mlfeatures) adapts [Posit’s mlfeatures example](https://opensource.posit.co/blog/2026-12-03_mlfeatures-recipes/) to show how a street category becomes a dummy variable and is then standardized.
+The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facets and colour from [The ggplot flipbook](https://evamaerey.github.io/ggplot_flipbook/ggplot_flipbook_xaringan.html) to the mpg data. The dplyr example uses the Star Wars data and the verb patterns in [Introduction to dplyr](https://dplyr.tidyverse.org/articles/dplyr.html). The Python order data are illustrative. The [penguin recipe flipbook](https://jkunst.com/quarto-flipbook/#/mlfeatures) adapts [Posit’s mlfeatures example](https://opensource.posit.co/blog/2026-12-03_mlfeatures-recipes/) to follow four birds through mean imputation, unknown levels, dummy encoding, normalization and PCA.
 
 ## Parameters
 
 | Parameter | Default | Purpose |
 |---|---|---|
-| `path` | Required | Local R or Python script |
-| `code_title` | Filename | Label above the code |
-| `output_title` | Console | Label above the output |
-| `codewindow` | True | Apply the Codewindow frame |
-| `ratio` | 50/50 | Relative code and output widths |
-| `steps` | Automatic | Contiguous groups of one-based stage indices |
-| `code_size` | Inherited (18 px in the demo) | Code text size in pixels, independent of the output |
-| `number_lines` | False | Show line numbers with Quarto syntax highlighting |
-| `fig_size` | R: 8 × 5⅓ in, Python: Matplotlib settings | Default figure width and height in inches |
+| `path` | Required in Python, `NULL` in R | Local script. In R, supply either a path or a chunk name. |
+| `code_mode` | `"cumulative"` | Reveal the code progressively, or use `"full"` to highlight each step in the complete script. |
+| `steps` | Automatic | Groups of consecutive one-based stage indices covering the entire script. |
+| `table_max_rows`, `table_max_cols` | 6 each | Positive integers limiting the HTML preview of a data frame. Dimensions refer to the complete result. |
+| `ratio` | 50/50 | Two positive relative widths, code panel first. |
+| `code_title`, `output_title` | Filename or chunk name, `"Console"` | Panel labels. |
+| `codewindow` | True | Apply the window frame to both panels. |
+| `number_lines` | False | Show line numbers and Quarto syntax highlighting. |
+| `code_size` | Inherited | Code font size in slide pixels. |
+| `fig_size` | R: 8 × 5⅓ in, Python: Matplotlib settings | Figure width and height in inches. |
+| `chunk` | `NULL` (R only) | Name of an R chunk in a document rendered with knitr. |
 
 For numbered R source with native Quarto syntax highlighting and wide figures, use `flipbook("R/airline-passengers.R", number_lines = TRUE, fig_size = c(7, 3.8))`. In Python use `flipbook("python/trend.py", number_lines=True, fig_size=(7, 3.8))`.
 
 Use `flipbook("R/airline-passengers.R", code_size = 16)` to fit longer lines on one slide.
 
-With knitr, `flipbook(chunk = "sales")` reads an R chunk defined in the same QMD. Use `eval=FALSE, include=FALSE` on the named chunk so Flipbook executes its code once and displays it in the panels. The Parameters slides show the source and live result.
+### Reuse a named chunk with knitr
+
+In a Reveal.js document with `engine: knitr` and `revealjs-plugins: [flipbook]`, define the R code once and pass its label to the R helper. The two flipbook steps assign the values and display their sum (60).
+
+````markdown
+```{r sales, eval=FALSE, include=FALSE}
+sales <- c(12, 18, 30)
+sum(sales)
+```
+
+```{r}
+source("_extensions/flipbook/flipbook.R")
+flipbook(chunk = "sales")
+```
+````
+
+**Python under knitr.** The Python helper accepts a script path. A document author can also retrieve a named Python block from knitr and pass its source to that same helper through a temporary file. This optional example uses reticulate to call Python from R.
+
+````markdown
+```{python sales_py, eval=FALSE, include=FALSE}
+sales = [12, 18, 30]
+sum(sales)
+```
+
+```{r, results='asis', echo=FALSE}
+script <- tempfile(fileext = ".py")
+writeLines(knitr::knit_code$get("sales_py"), script)
+fb <- reticulate::import_from_path("flipbook", path = "_extensions/flipbook")
+cat(fb$flipbook(script, code_title = "sales_py")$data)
+```
+````
 
 The example deck uses a 1440 × 810 (16:9) canvas. Use `code_size = 16` in R or `code_size=16` in Python for 16 CSS pixels before Reveal scales the slide to the screen. Break long calls across source lines to keep their indentation readable.

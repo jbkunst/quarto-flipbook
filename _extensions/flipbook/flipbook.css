@@ -39,3 +39,8 @@
 .reveal .flipbook .header .file { height: auto; align-self: stretch; }
 .reveal .flipbook .fb-panel:first-child pre { border: 0; }
 .reveal .flipbook .fb-panel.codewindow :is(div.sourceCode, pre.sourceCode) { border: 0; border-radius: 0; box-shadow: none; }
+
+.reveal .flipbook .fb-current { background: #dcecfb; color: #193850; box-decoration-break: clone; }
+.reveal .flipbook .fb-table { font: 15px/1.4 system-ui, sans-serif; }
+.reveal .flipbook .fb-table small { display: block; margin-bottom: .5em; font-size: .9em; }
+.reveal .flipbook .fb-table :is(th, td) { padding: .25em .45em; }

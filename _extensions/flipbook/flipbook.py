@@ -23,7 +23,7 @@ def _chain(node):
     return [node, *reversed(stages)]
 
 
-def _output(value, printed):
+def _output(value, printed, table_max_rows, table_max_cols):
     plt = sys.modules.get("matplotlib.pyplot")
     if plt and plt.get_fignums():
         figure = plt.gcf()
@@ -33,6 +33,24 @@ def _output(value, printed):
             figure.stale = False
             data = base64.b64encode(image.getvalue()).decode()
             return f'<img alt="Python plot" src="data:image/png;base64,{data}">'
+    pandas = sys.modules.get("pandas")
+    polars = sys.modules.get("polars")
+    if pandas and isinstance(value, pandas.DataFrame):
+        preview = value.iloc[:table_max_rows, :table_max_cols]
+        table = preview.to_html(escape=True, notebook=False)
+    elif polars and isinstance(value, polars.DataFrame):
+        preview = value.select(value.columns[:table_max_cols]).head(table_max_rows)
+        with polars.Config(tbl_rows=table_max_rows, tbl_cols=table_max_cols, tbl_hide_dataframe_shape=True):
+            table = preview._repr_html_()
+    else:
+        table = None
+    if table is not None:
+        rows, cols = value.shape
+        summary = f"{rows:,} rows × {cols:,} columns"
+        if rows > table_max_rows or cols > table_max_cols:
+            summary += f" · showing {min(rows, table_max_rows)} × {min(cols, table_max_cols)}"
+        log = f"<pre>{html.escape(printed)}</pre>" if printed else ""
+        return f'{log}<div class="fb-table"><small>{summary}</small>{table}</div>'
     if hasattr(value, "_repr_html_"):
         rich = value._repr_html_()
         if isinstance(rich, str):
@@ -41,7 +59,12 @@ def _output(value, printed):
     return f"<pre>{html.escape(text)}</pre>" if text else None
 
 
-def _render(path, code_title, output_title, codewindow, ratio, steps, code_size, number_lines):
+def _render(path, code_title, output_title, codewindow, ratio, steps, code_size, number_lines,
+            code_mode, table_max_rows, table_max_cols):
+    if code_mode not in ("cumulative", "full"):
+        raise ValueError('code_mode must be "cumulative" or "full".')
+    if any(type(n) is not int or n <= 0 for n in (table_max_rows, table_max_cols)):
+        raise ValueError("table_max_rows and table_max_cols must be positive integers.")
     if code_size is not None and (isinstance(code_size, bool) or not isinstance(code_size, (int, float))
                                   or not math.isfinite(code_size) or code_size <= 0):
         raise ValueError("code_size must be a positive, finite size in pixels.")
@@ -79,7 +102,7 @@ def _render(path, code_title, output_title, codewindow, ratio, steps, code_size,
                 else:
                     exec(compile(ast.Module([task], []), str(path), "exec"), namespace)
                     value = None
-            result = _output(value, printed.getvalue())
+            result = _output(value, printed.getvalue(), table_max_rows, table_max_cols)
             if result is not None:
                 last_output = len(outputs)
                 outputs.append(result)
@@ -94,7 +117,7 @@ def _render(path, code_title, output_title, codewindow, ratio, steps, code_size,
                    "output": events[group[-1]-1]["output"]} for group in steps]
     if len(ratio) != 2 or not all(math.isfinite(x) and x > 0 for x in ratio):
         raise ValueError("ratio must contain two positive finite numbers.")
-    book = dict(language="python", code_title=code_title or path.name, output_title=output_title,
+    book = dict(language="python", code_mode=code_mode, code_title=code_title or path.name, output_title=output_title,
                 codewindow=codewindow, ratio=ratio, steps=events, outputs=outputs)
     payload = html.escape(json.dumps(book), quote=True)
     markup = f'<div class="flipbook"{style} data-book="{payload}"></div>'
@@ -106,14 +129,15 @@ def _render(path, code_title, output_title, codewindow, ratio, steps, code_size,
     fence = "`" * max(3, 1 + max((len(run) for run in re.findall(r"`+", source)), default=0))
     blocks = []
     prefix = ""
-    for event in events:
+    for event in ([{"code": source}] if code_mode == "full" else events):
         prefix += event["code"]
         blocks.append(f'{fence}{{.python .numberLines code-copy="false"}}\n{prefix}\n{fence}')
     return Markdown("\n\n".join([markup, "::: {.fb-source-steps}", *blocks, ":::"]))
 
 
-def flipbook(path, *, code_title=None, output_title="Console", codewindow=True,
-             ratio=(50, 50), steps=None, code_size=None, number_lines=False, fig_size=None):
+def flipbook(path, *, code_mode="cumulative", steps=None, ratio=(50, 50),
+             table_max_rows=6, table_max_cols=6, code_title=None, output_title="Console",
+             codewindow=True, code_size=None, number_lines=False, fig_size=None):
     figure_settings = contextlib.nullcontext()
     if fig_size is not None:
         if not isinstance(fig_size, (list, tuple)) or len(fig_size) != 2 or not all(
@@ -128,7 +152,8 @@ def flipbook(path, *, code_title=None, output_title="Console", codewindow=True,
     existing = set(plt.get_fignums()) if plt else set()
     try:
         with figure_settings:
-            return _render(path, code_title, output_title, codewindow, ratio, steps, code_size, number_lines)
+            return _render(path, code_title, output_title, codewindow, ratio, steps, code_size, number_lines,
+                           code_mode, table_max_rows, table_max_cols)
     finally:
         plt = sys.modules.get("matplotlib.pyplot")
         if plt:

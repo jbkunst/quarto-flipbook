@@ -1,7 +1,13 @@
 # Prepare a Reveal.js flipbook from a trusted local R script.
 flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else basename(path), output_title = "Console",
                      codewindow = TRUE, ratio = c(50, 50), steps = NULL, code_size = NULL,
-                     number_lines = FALSE, fig_size = c(8, 16 / 3), chunk = NULL) {
+                     number_lines = FALSE, fig_size = c(8, 16 / 3), chunk = NULL,
+                     code_mode = "cumulative", table_max_rows = 6L, table_max_cols = 6L) {
+  if (!identical(code_mode, "full") && !identical(code_mode, "cumulative"))
+    stop('code_mode must be "cumulative" or "full".')
+  valid_limit <- function(n) is.numeric(n) && length(n) == 1L && is.finite(n) && n > 0 && n == floor(n)
+  if (!valid_limit(table_max_rows) || !valid_limit(table_max_cols))
+    stop("table_max_rows and table_max_cols must be positive integers.")
   if (!is.numeric(fig_size) || length(fig_size) != 2L || any(!is.finite(fig_size) | fig_size <= 0))
     stop("fig_size must contain a positive width and height in inches.")
   if (is.null(path) == is.null(chunk)) stop("Supply either path or chunk.")
@@ -50,6 +56,7 @@ flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else bas
   env <- new.env(parent = parent.frame())
   # Preserve one computed value per stage, including random or stateful calls.
   dependencies <- list()
+  tabular <- function(x) is.data.frame(x) || is.matrix(x) || (inherits(x, "table") && length(dim(x)) == 2L)
   evaluate_stage <- function(text) {
     image <- tempfile(fileext = ".png")
     on.exit(unlink(image), add = TRUE)
@@ -58,7 +65,7 @@ flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else bas
     on.exit(if (device %in% grDevices::dev.list()) grDevices::dev.off(device), add = TRUE)
     printed <- capture.output(withCallingHandlers({
       result <- withVisible(eval(parse(text = text), env))
-      if (result$visible && !inherits(result$value, "htmlwidget")) print(result$value)
+      if (result$visible && !inherits(result$value, "htmlwidget") && !tabular(result$value)) print(result$value)
     }, message = function(m) {
       if (!inherits(m, "packageStartupMessage")) cat(conditionMessage(m))
       invokeRestart("muffleMessage")
@@ -72,6 +79,24 @@ flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else bas
     }
     if (file.exists(image) && file.size(image) > 0)
       return(as.character(htmltools::tags$img(alt = "R plot", src = base64enc::dataURI(file = image, mime = "image/png"))))
+    if (result$visible && tabular(result$value)) {
+      x <- result$value
+      rows <- seq_len(min(nrow(x), table_max_rows))
+      cols <- seq_len(min(ncol(x), table_max_cols))
+      preview <- if (is.data.frame(x)) {
+        `[.data.frame`(x, rows, cols, drop = FALSE)
+      } else {
+        matrix(as.vector(x[rows, cols, drop = FALSE]), length(rows), length(cols),
+               dimnames = dimnames(x[rows, cols, drop = FALSE]))
+      }
+      summary <- sprintf("%s rows × %s columns", nrow(x), ncol(x))
+      if (length(rows) < nrow(x) || length(cols) < ncol(x))
+        summary <- paste0(summary, " · showing ", length(rows), " × ", length(cols))
+      grid <- if (length(cols)) knitr::kable(preview, format = "html", escape = TRUE) else ""
+      log <- if (length(printed)) htmltools::tags$pre(paste(printed, collapse = "\n"))
+      return(as.character(htmltools::tags$div(class = "fb-table", log, htmltools::tags$small(summary),
+                                               htmltools::HTML(grid))))
+    }
     if (length(printed)) return(as.character(htmltools::tags$pre(paste(printed, collapse = "\n"))))
     NULL
   }
@@ -124,7 +149,7 @@ flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else bas
       code = paste0(vapply(events[idx], "[[", "", "code"), collapse = ""),
       output = events[[tail(idx, 1L)]]$output))
   }
-  book <- list(language = "r", code_title = code_title, output_title = output_title,
+  book <- list(language = "r", code_mode = code_mode, code_title = code_title, output_title = output_title,
                codewindow = codewindow, ratio = ratio, steps = events, outputs = outputs)
   payload <- jsonlite::toJSON(book, auto_unbox = TRUE, null = "null")
   style <- if (!is.null(code_size)) sprintf("--flipbook-code-size:%gpx", code_size)
@@ -133,7 +158,7 @@ flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else bas
   if (isTRUE(number_lines)) {
     # Let the document's Pandoc theme highlight each cumulative source block.
     pieces <- vapply(events, "[[", character(1), "code")
-    prefixes <- Reduce(paste0, pieces, accumulate = TRUE)
+    prefixes <- if (code_mode == "full") source else Reduce(paste0, pieces, accumulate = TRUE)
     fence <- paste(rep("`", max(3L, max(attr(gregexpr("`+", source)[[1]], "match.length")) + 1L)), collapse = "")
     blocks <- paste0(fence, '{.r .numberLines code-copy="false"}\n', prefixes, "\n", fence)
     markup <- paste(markup, "::: {.fb-source-steps}", paste(blocks, collapse = "\n\n"), ":::", sep = "\n\n")

@@ -33,9 +33,18 @@ window.RevealFlipbook = () => ({
         ? Array.from(source.querySelectorAll("pre.sourceCode")) : [];
       if (numbered.length) source.remove();
       const code = numbered.length ? null : element("code", "", element("pre", "", left));
+      const full = book.code_mode === "full";
+      const fullLines = full && numbered.length ? Array.from(numbered[0].querySelectorAll("code > span")) : [];
+      if (fullLines.length) left.append(numbered[0]);
+      let lineIndex = 0;
       const fragments = [];
       const chunks = book.steps.map((step, i) => {
         if (i) fragments.push(element("span", "fragment fb-trigger", root));
+        if (fullLines.length) {
+          const start = lineIndex + (step.code.match(/^\s*/)[0].match(/\n/g) || []).length;
+          lineIndex += (step.code.match(/\n/g) || []).length;
+          return fullLines.slice(start, lineIndex + 1);
+        }
         if (numbered.length) {
           const pre = numbered[i];
           left.append(pre);
@@ -60,9 +69,13 @@ window.RevealFlipbook = () => ({
       let previous = -1;
       function show() {
         const i = fragments.filter(f => f.classList.contains("visible")).length;
-        chunks.forEach((node, j) => {
-          node.hidden = numbered.length ? j !== i : j > i;
-          if (!numbered.length) node.classList.toggle("fb-old", j < i);
+        if (fullLines.length) {
+          const activeLines = new Set(chunks[i]);
+          fullLines.forEach(node => node.classList.toggle("fb-current", activeLines.has(node)));
+        } else chunks.forEach((node, j) => {
+          node.hidden = numbered.length ? j !== i : !full && j > i;
+          if (!numbered.length) node.classList.toggle("fb-old", !full && j < i);
+          node.classList.toggle("fb-current", full && j === i);
         });
         const key = book.steps[i].output;
         if (key !== previous) {
@@ -81,9 +94,9 @@ window.RevealFlipbook = () => ({
         const active = outputs.get(key);
         requestAnimationFrame(() => {
           if (!root.closest("section.present")) return;
-          const focus = numbered.length ? chunks[i].querySelector("code > span:last-child") : chunks[i];
-          if (focus.offsetTop + focus.offsetHeight > left.scrollTop + left.clientHeight ||
-              focus.offsetTop < left.scrollTop) {
+          const focus = fullLines.length ? chunks[i][0] : numbered.length ? chunks[i].querySelector("code > span:last-child") : chunks[i];
+          if (focus && (focus.offsetTop + focus.offsetHeight > left.scrollTop + left.clientHeight ||
+              focus.offsetTop < left.scrollTop)) {
             left.scrollTop = Math.max(0, focus.offsetTop + focus.offsetHeight - left.clientHeight);
           }
           if (active?.querySelector(".html-widget")) {
