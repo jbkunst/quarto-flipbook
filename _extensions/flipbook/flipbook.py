@@ -60,7 +60,9 @@ def _output(value, printed, table_max_rows, table_max_cols):
 
 
 def _render(path, code_title, output_title, codewindow, ratio, steps, code_size, number_lines,
-            code_mode, table_max_rows, table_max_cols):
+            code_mode, table_max_rows, table_max_cols, output_wrap):
+    if not isinstance(output_wrap, bool):
+        raise ValueError("output_wrap must be True or False.")
     if code_mode not in ("cumulative", "full"):
         raise ValueError('code_mode must be "cumulative" or "full".')
     if any(type(n) is not int or n <= 0 for n in (table_max_rows, table_max_cols)):
@@ -120,7 +122,8 @@ def _render(path, code_title, output_title, codewindow, ratio, steps, code_size,
     book = dict(language="python", code_mode=code_mode, code_title=code_title or path.name, output_title=output_title,
                 codewindow=codewindow, ratio=ratio, steps=events, outputs=outputs)
     payload = html.escape(json.dumps(book), quote=True)
-    markup = f'<div class="flipbook"{style} data-book="{payload}"></div>'
+    classes = "flipbook fb-wrap-output" if output_wrap else "flipbook"
+    markup = f'<div class="{classes}"{style} data-book="{payload}"></div>'
 
     if not number_lines:
         return HTML(markup)
@@ -137,7 +140,7 @@ def _render(path, code_title, output_title, codewindow, ratio, steps, code_size,
 
 def flipbook(path, *, code_mode="cumulative", steps=None, ratio=(50, 50),
              table_max_rows=6, table_max_cols=6, code_title=None, output_title="Console",
-             codewindow=True, code_size=None, number_lines=False, fig_size=None):
+             codewindow=True, code_size=None, number_lines=False, fig_size=None, output_wrap=False):
     figure_settings = contextlib.nullcontext()
     if fig_size is not None:
         if not isinstance(fig_size, (list, tuple)) or len(fig_size) != 2 or not all(
@@ -153,7 +156,7 @@ def flipbook(path, *, code_mode="cumulative", steps=None, ratio=(50, 50),
     try:
         with figure_settings:
             return _render(path, code_title, output_title, codewindow, ratio, steps, code_size, number_lines,
-                           code_mode, table_max_rows, table_max_cols)
+                           code_mode, table_max_rows, table_max_cols, output_wrap)
     finally:
         plt = sys.modules.get("matplotlib.pyplot")
         if plt:

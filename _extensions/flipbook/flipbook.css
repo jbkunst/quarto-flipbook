@@ -16,7 +16,7 @@
 .reveal .flipbook pre, .reveal .flipbook pre code { display: block; width: auto; max-height: none; margin: 0; padding: 0; overflow: visible; background: transparent; color: inherit; box-shadow: none; font: inherit; white-space: pre; }
 /* Wrap long source and console lines within their respective panels. */
 .reveal .flipbook .fb-body > pre:not(.sourceCode) > code,
-.reveal .flipbook .fb-output pre {
+.reveal .flipbook.fb-wrap-output .fb-output pre {
   white-space: pre-wrap;
   overflow-wrap: anywhere;
 }

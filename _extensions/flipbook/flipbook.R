@@ -2,7 +2,9 @@
 flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else basename(path), output_title = "Console",
                      codewindow = TRUE, ratio = c(50, 50), steps = NULL, code_size = NULL,
                      number_lines = FALSE, fig_size = c(8, 16 / 3), chunk = NULL,
-                     code_mode = "cumulative", table_max_rows = 6L, table_max_cols = 6L) {
+                     code_mode = "cumulative", table_max_rows = 6L, table_max_cols = 6L, output_wrap = FALSE) {
+  if (!is.logical(output_wrap) || length(output_wrap) != 1L || is.na(output_wrap))
+    stop("output_wrap must be TRUE or FALSE.")
   if (!identical(code_mode, "full") && !identical(code_mode, "cumulative"))
     stop('code_mode must be "cumulative" or "full".')
   valid_limit <- function(n) is.numeric(n) && length(n) == 1L && is.finite(n) && n > 0 && n == floor(n)
@@ -153,7 +155,7 @@ flipbook <- function(path = NULL, code_title = if (is.null(path)) chunk else bas
                codewindow = codewindow, ratio = ratio, steps = events, outputs = outputs)
   payload <- jsonlite::toJSON(book, auto_unbox = TRUE, null = "null")
   style <- if (!is.null(code_size)) sprintf("--flipbook-code-size:%gpx", code_size)
-  container <- htmltools::tags$div(class = "flipbook", style = style, `data-book` = as.character(payload))
+  container <- htmltools::tags$div(class = if (output_wrap) "flipbook fb-wrap-output" else "flipbook", style = style, `data-book` = as.character(payload))
   markup <- as.character(container)
   if (isTRUE(number_lines)) {
     # Let the document's Pandoc theme highlight each cumulative source block.

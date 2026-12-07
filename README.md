@@ -49,6 +49,7 @@ The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facet
 | `code_mode` | `"cumulative"` | Reveal the code progressively, or use `"full"` to highlight each step in the complete script. |
 | `steps` | Automatic | Groups of consecutive one-based stage indices covering the entire script. |
 | `table_max_rows`, `table_max_cols` | 6 each | Positive integers limiting the HTML preview of a data frame. Dimensions refer to the complete result. |
+| `output_wrap` | False | Preserve console line breaks by default. Use `TRUE` (R) or `True` (Python) to wrap long text within the output panel. |
 | `ratio` | 50/50 | Two positive relative widths, code panel first. |
 | `code_title`, `output_title` | Filename or chunk name, `"Console"` | Panel labels. |
 | `codewindow` | True | Apply the window frame to both panels. |

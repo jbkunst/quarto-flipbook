@@ -48,8 +48,7 @@ flipbook("R/layers.R", output_title = "Plot", fig_size = c(7, 4), code_size = 16
 ## Layer stopping distances, a fitted curve and its band {#interact-with-a-highcharter-widget}
 
 ```{r}
-flipbook("R/scatter.R", output_title = "Chart", ratio = c(50, 50),
-         code_mode = "cumulative", code_size = 15,
+flipbook("R/scatter.R", output_title = "Chart", code_size = 15,
          steps = c(list(1:5), as.list(6:10)))
 ```
 
@@ -74,7 +73,7 @@ from flipbook import flipbook
 
 print(flipbook("python/credit-recipe.py",
     code_mode="cumulative", steps=[list(range(1, 7)), [7], [8], [9], [10], [11]],
-    ratio=(52, 48), code_size=15, output_title="Output").data)
+    output_wrap=True).data)
 ```
 
 ## Follow the same steps with the entire recipe visible {#credit-full}
@@ -87,7 +86,7 @@ from flipbook import flipbook
 
 print(flipbook("python/credit-recipe.py",
     code_mode="full", steps=[list(range(1, 7)), [7], [8], [9], [10], [11]],
-    ratio=(52, 48), code_size=15, output_title="Output").data)
+    output_wrap=True).data)
 ```
 
 ## Follow four penguins through a recipe {#mlfeatures}
@@ -130,6 +129,7 @@ flipbook("R/airline-passengers.R", code_size = 16)
 | `code_mode` | Reveal code cumulatively or highlight the active step in the full script. |
 | `table_max_rows`, `table_max_cols` | Limit the HTML preview (6 × 6 by default). |
 | `ratio` | Set the relative widths of the code and output panels. |
+| `output_wrap` | Wrap long console lines (off by default). |
 | `codewindow` | Show a window frame around each panel. |
 | `code_title`, `output_title` | Label the code and output tabs. |
 | `code_size`, `number_lines` | Use a number in slide pixels (e.g. `code_size = 16`). Toggle line numbers separately. |
