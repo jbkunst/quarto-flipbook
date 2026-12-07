@@ -30,7 +30,7 @@ knitr::opts_chunk$set(python.reticulate = FALSE)
 ## Count gear options by cylinder count {#read-xplyr-feedback-in-the-console}
 
 ```{r}
-flipbook("R/gear-options.R", number_lines = TRUE, code_size = 16, steps = list(1:2, 3, 4, 5, 6))
+flipbook("R/gear-options.R", number_lines = TRUE, code_size = 16)
 ```
 
 ## Inspect each dplyr step without a frame

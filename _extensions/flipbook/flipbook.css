@@ -41,6 +41,25 @@
 .reveal .flipbook .fb-panel.codewindow :is(div.sourceCode, pre.sourceCode) { border: 0; border-radius: 0; box-shadow: none; }
 
 .reveal .flipbook .fb-current { background: #dcecfb; color: #193850; box-decoration-break: clone; }
-.reveal .flipbook .fb-table { font: 15px/1.4 system-ui, sans-serif; }
+.reveal .flipbook .fb-table { font: 15px/1.4 var(--r-code-font, monospace); }
 .reveal .flipbook .fb-table small { display: block; margin-bottom: .5em; font-size: .9em; }
 .reveal .flipbook .fb-table :is(th, td) { padding: .25em .45em; }
+
+/* Share the slide height with headings, captions and other slide content. */
+.reveal .slides section.present:has(.flipbook):not(:has(section)) {
+  display: flex !important;
+  flex-direction: column;
+  height: 100%;
+  box-sizing: border-box;
+}
+.reveal .slides section.present :is(.cell, .cell-output-display):has(.flipbook) {
+  display: flex;
+  flex: 1 1 0;
+  flex-direction: column;
+  min-height: 0;
+}
+.reveal .slides section.present .flipbook {
+  flex: 0 1 var(--flipbook-height, 100%);
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+}

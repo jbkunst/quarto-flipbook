@@ -49,8 +49,11 @@ window.RevealFlipbook = () => ({
           const pre = numbered[i];
           left.append(pre);
           const lines = pre.querySelectorAll("code > span");
-          const previousLines = i ? numbered[i - 1].querySelectorAll("code > span").length : 0;
-          const oldLines = step.code.startsWith("\n") ? previousLines : Math.max(0, previousLines - 1);
+          // A pipe at the end of the previous line introduces the verb below.
+          const continuation = step.code.replace(/^\s*(?:\|>|%>%|\+)\s*\n/, "\n");
+          const currentText = continuation.trim();
+          const activeCount = currentText.split("\n").length;
+          const oldLines = Math.max(0, lines.length - activeCount);
           for (const line of Array.from(lines).slice(0, oldLines)) {
             const content = document.createElement("span");
             content.className = "fb-old";
