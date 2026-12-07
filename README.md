@@ -14,7 +14,7 @@ From the unpacked directory, with Quarto installed:
 quarto preview example.qmd
 ```
 
-Both languages run in one Reveal.js deck. The examples use knitr, rmarkdown, htmltools, jsonlite, base64enc, htmlwidgets, forecast, dplyr, ggplot2, highcharter and [xplyr](https://github.com/jbkunst/xplyr). Put a Python interpreter with IPython, pandas and matplotlib on your PATH. The Python chunks use knitr’s external Python engine and emit the helper’s markup with `results: asis`.
+Both languages run in one Reveal.js deck. The examples use knitr, rmarkdown, htmltools, jsonlite, base64enc, htmlwidgets, forecast, dplyr, ggplot2, highcharter and [xplyr](https://github.com/jbkunst/xplyr). Put a Python interpreter with IPython, pandas, matplotlib, mlfeatures and polars on your PATH. The Python chunks use knitr’s external Python engine and emit the helper’s markup with `results: asis`.
 
 The examples demonstrate an xplyr console report, framed and plain panels, adjustable column widths, an interactive Highcharter widget, and numbered pandas source. To publish the standalone slide deck, run `quarto render example.qmd --output index.html --embed-resources`.
 
@@ -39,7 +39,7 @@ The [Shiny course](https://jkunst.com/shiny-visualizacion-de-datos-con-R/2026/sl
 
 ## Example sources
 
-The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facets and colour from [The ggplot flipbook](https://evamaerey.github.io/ggplot_flipbook/ggplot_flipbook_xaringan.html) to the mpg data. The dplyr example uses the Star Wars data and the verb patterns in [Introduction to dplyr](https://dplyr.tidyverse.org/articles/dplyr.html). The Python order data are illustrative.
+The ggplot2 example adapts Gina Reynolds’s sequence of mappings, points, facets and colour from [The ggplot flipbook](https://evamaerey.github.io/ggplot_flipbook/ggplot_flipbook_xaringan.html) to the mpg data. The dplyr example uses the Star Wars data and the verb patterns in [Introduction to dplyr](https://dplyr.tidyverse.org/articles/dplyr.html). The Python order data are illustrative. The [Ames recipe flipbook](https://jkunst.com/quarto-flipbook/#/mlfeatures) adapts [Posit’s mlfeatures example](https://opensource.posit.co/blog/2026-12-03_mlfeatures-recipes/) to show how a street category becomes a dummy variable and is then standardized.
 
 ## Parameters
 

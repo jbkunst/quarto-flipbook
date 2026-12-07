@@ -63,6 +63,23 @@ from flipbook import flipbook
 print(flipbook("python/orders.py", ratio=(70, 30), code_size=16, number_lines=True).data)
 ```
 
+## Follow a feature through a Python recipe {#mlfeatures}
+
+```{python}
+#| results: asis
+import sys
+sys.path.insert(0, "_extensions/flipbook")
+from flipbook import flipbook
+
+print(flipbook(
+    "python/ames-recipe.py", ratio=(56, 44), code_size=16,
+    output_title="Ames houses",
+    steps=[list(range(1, 7)), list(range(7, 12)), list(range(12, 16))],
+).data)
+```
+
+The same four houses at each step. The recipe is fitted on the full Ames data. [Posit example](https://opensource.posit.co/blog/2026-12-03_mlfeatures-recipes/).
+
 ## Group Matplotlib steps without a frame
 
 ```{python}
