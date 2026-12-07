@@ -5,7 +5,7 @@ curve <- data.frame(speed = seq(4, 25, by = 0.5))
 curve <- cbind(curve, predict(fit, curve, interval = "confidence"))
 
 hchart(cars, "scatter", hcaes(speed, dist), name = "Observed stops",
-       color = "#266785") |>
+       color = "#266785", animation = FALSE) |>
   hc_chart(animation = FALSE) |>
   hc_plotOptions(series = list(animation = FALSE)) |>
   hc_xAxis(title = list(text = "Speed (mph)")) |>

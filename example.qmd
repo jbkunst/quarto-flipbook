@@ -49,7 +49,8 @@ flipbook("R/layers.R", output_title = "Plot", fig_size = c(7, 4), code_size = 16
 
 ```{r}
 flipbook("R/scatter.R", output_title = "Chart", ratio = c(50, 50),
-         code_size = 15, steps = list(1:10, 11, 12))
+         code_mode = "cumulative", code_size = 15,
+         steps = c(list(1:5), as.list(6:12)))
 ```
 
 ## Follow a pandas chain in a wider code panel {#pandas}
