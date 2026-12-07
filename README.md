@@ -31,7 +31,7 @@ flipbook("R/scatter.R", code_title = "Scatter", ratio = c(40, 60))
 
 Python uses the same options (`codewindow=False`, `ratio=(40, 60)`). The default tab titles are the filename and **Console**. Both panels fill the remaining slide height by default. Set `--flipbook-height` in CSS to reserve a specific height.
 
-An arrow reveals the next top-level expression, native R pipe stage, ggplot layer, or method in a chained Python expression. Multiline arguments appear together. An assigned R pipeline reveals its stages and binds the completed result. Python assignments are atomic. To combine adjacent stages, pass a partition of all one-based indices in order: `steps = list(1:2, 3, 4)` in R, or `steps=[[1, 2], [3], [4]]` in Python. Silent statements retain the last output. Navigate to the text after the Highcharter scatter plot, then go back and hover a point.
+An arrow reveals the next top-level expression, native R pipe stage, ggplot layer, or method in a chained Python expression. Multiline arguments appear together. An assigned R pipeline reveals its stages and binds the completed result. Python assignments are atomic. To combine adjacent stages, pass a partition of all one-based indices in order: `steps = list(1:2, 3, 4)` in R, or `steps=[[1, 2], [3], [4]]` in Python. Silent statements retain the last output. In the Highcharter example, advance from the observed stopping distances to the fitted curve and its confidence band. Hover a point or toggle a layer in the legend.
 
 The helpers execute trusted scripts during rendering. Python supports stdout, values, HTML table representations and Matplotlib figures. The R helper passes htmlwidget dependencies to knitr and keeps each displayed widget mounted when you navigate.
 
