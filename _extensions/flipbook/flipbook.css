@@ -14,6 +14,12 @@
 .reveal .flipbook .textarea { display: flex; padding: 10px; }
 .reveal .flipbook .fb-body { overflow: auto; position: relative; }
 .reveal .flipbook pre, .reveal .flipbook pre code { display: block; width: auto; max-height: none; margin: 0; padding: 0; overflow: visible; background: transparent; color: inherit; box-shadow: none; font: inherit; white-space: pre; }
+/* Wrap long source and console lines within their respective panels. */
+.reveal .flipbook .fb-body > pre:not(.sourceCode) > code,
+.reveal .flipbook .fb-output pre {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
 .reveal .flipbook .fb-old { opacity: .48; }
 .reveal .flipbook [hidden] { display: none !important; }
 .reveal .flipbook .fb-output { height: 100%; }
